@@ -1,0 +1,18 @@
+{
+  "name": "jobez-automation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local Appium server and mobile drivers for JobEZ automation",
+  "scripts": {
+    "appium": "powershell -ExecutionPolicy Bypass -File scripts/start-appium.ps1",
+    "appium:doctor": "appium driver doctor uiautomator2 && appium driver doctor xcuitest",
+    "setup:appium": "npm install",
+    "setup:android": "npx appium driver install uiautomator2",
+    "setup:ios": "npx appium driver install xcuitest"
+  },
+  "devDependencies": {
+    "appium": "^2.19.0",
+    "appium-uiautomator2-driver": "^4.2.3",
+    "appium-xcuitest-driver": "^9.2.4"
+  }
+}

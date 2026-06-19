@@ -1,0 +1,40 @@
+# Build
+target/
+*.class
+*.jar
+*.war
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# Logs & reports
+logs/
+reports/
+test-output/
+extent-reports/
+screenshots/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node / Appium
+node_modules/
+package-lock.json
+
+# Secrets & local overrides
+config/config.local.properties
+.env
+*.apk
+*.ipa
+*.aab
+
+# Maven
+pom.xml.tag
+pom.xml.releaseBackup
+release.properties

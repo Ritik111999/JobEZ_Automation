@@ -1,0 +1,73 @@
+{
+  "version": 2,
+  "name": "JobEZ Android",
+  "server": {
+    "remote": {
+      "hostname": "127.0.0.1",
+      "port": 4723,
+      "path": "/",
+      "ssl": false
+    },
+    "advanced": {
+      "allowUnauthorized": false,
+      "useProxy": false
+    }
+  },
+  "caps": [
+    {
+      "type": "text",
+      "name": "platformName",
+      "value": "Android"
+    },
+    {
+      "type": "text",
+      "name": "automationName",
+      "value": "UiAutomator2"
+    },
+    {
+      "type": "text",
+      "name": "deviceName",
+      "value": "22021211RI"
+    },
+    {
+      "type": "text",
+      "name": "udid",
+      "value": "c68eec8e"
+    },
+    {
+      "type": "text",
+      "name": "appPackage",
+      "value": "io.jobez.com"
+    },
+    {
+      "type": "text",
+      "name": "appActivity",
+      "value": ".MainActivity"
+    },
+    {
+      "type": "boolean",
+      "name": "noReset",
+      "value": true
+    },
+    {
+      "type": "boolean",
+      "name": "fullReset",
+      "value": false
+    },
+    {
+      "type": "boolean",
+      "name": "autoGrantPermissions",
+      "value": false
+    },
+    {
+      "type": "boolean",
+      "name": "ignoreHiddenApiPolicyError",
+      "value": true
+    },
+    {
+      "type": "number",
+      "name": "newCommandTimeout",
+      "value": 300
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "platformName": "Android",
+  "appium:automationName": "UiAutomator2",
+  "appium:deviceName": "22021211RI",
+  "appium:udid": "c68eec8e",
+  "appium:appPackage": "io.jobez.com",
+  "appium:appActivity": ".MainActivity",
+  "appium:noReset": true,
+  "appium:fullReset": false,
+  "appium:autoGrantPermissions": false,
+  "appium:ignoreHiddenApiPolicyError": true,
+  "appium:newCommandTimeout": 300
+}
