@@ -28,7 +28,8 @@ node_modules/
 package-lock.json
 
 # Secrets & local overrides
-config/config.local.properties
+config/mobile-config.local.properties
+config/web-config.local.properties
 .env
 *.apk
 *.ipa
@@ -38,3 +39,6 @@ config/config.local.properties
 pom.xml.tag
 pom.xml.releaseBackup
 release.properties
+
+# Local reference clones (never commit)
+.reference/
