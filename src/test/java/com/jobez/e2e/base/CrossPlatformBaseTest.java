@@ -1,6 +1,7 @@
 package com.jobez.e2e.base;
 
 import com.jobez.common.enums.PlatformType;
+import com.jobez.mobile.config.DeviceRouter;
 import com.jobez.mobile.config.MobileConfigReader;
 import com.jobez.mobile.driver.MobileDriverFactory;
 import com.jobez.mobile.driver.MobileDriverManager;
@@ -26,20 +27,31 @@ public abstract class CrossPlatformBaseTest {
     @Parameters({"mobilePlatform"})
     public void setUpCrossPlatform(@Optional String mobilePlatform) {
         PlatformType platform = resolveMobilePlatform(mobilePlatform);
-        mobileDriver = MobileDriverFactory.createDriver(platform);
-        MobileDriverManager.setDriver(mobileDriver);
+        DeviceRouter.acquire(platform);
+        try {
+            mobileDriver = MobileDriverFactory.createDriver(platform);
+            MobileDriverManager.setDriver(mobileDriver);
 
-        webDriver = WebDriverFactory.createDriver();
-        WebDriverManager.setDriver(webDriver);
+            webDriver = WebDriverFactory.createDriver();
+            WebDriverManager.setDriver(webDriver);
+        } catch (RuntimeException exception) {
+            MobileDriverManager.quitDriver();
+            DeviceRouter.releaseCurrent();
+            throw exception;
+        }
     }
 
     @AfterMethod(alwaysRun = true)
     public void tearDownCrossPlatform() {
-        WebDriverManager.quitDriver();
-        webDriver = null;
+        try {
+            WebDriverManager.quitDriver();
+            webDriver = null;
 
-        MobileDriverManager.quitDriver();
-        mobileDriver = null;
+            MobileDriverManager.quitDriver();
+        } finally {
+            DeviceRouter.releaseCurrent();
+            mobileDriver = null;
+        }
     }
 
     protected PlatformType currentMobilePlatform() {

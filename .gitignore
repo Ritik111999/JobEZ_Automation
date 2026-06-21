@@ -30,6 +30,7 @@ package-lock.json
 # Secrets & local overrides
 config/mobile-config.local.properties
 config/web-config.local.properties
+config/devices.local.json
 .env
 *.apk
 *.ipa

@@ -1,0 +1,11 @@
+{
+  "devices": [
+    {
+      "name": "Local Android Device",
+      "platform": "ANDROID",
+      "udid": "your-device-udid",
+      "osVersion": "14",
+      "enabled": true
+    }
+  ]
+}

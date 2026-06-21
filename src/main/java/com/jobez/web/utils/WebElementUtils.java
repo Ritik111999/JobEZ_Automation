@@ -1,5 +1,6 @@
 package com.jobez.web.utils;
 
+import com.jobez.common.util.TestFileUtils;
 import com.jobez.web.config.WebConfigReader;
 import org.openqa.selenium.Alert;
 import org.openqa.selenium.By;
@@ -13,6 +14,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
 import java.util.List;
+import java.nio.file.Path;
 
 /**
  * Reusable helper methods for Admin PWA web elements.
@@ -171,6 +173,97 @@ public class WebElementUtils {
         } catch (RuntimeException ignored) {
             // Optional confirmation control not shown
         }
+    }
+
+    public void clear(By locator) {
+        waitForVisibility(locator).clear();
+    }
+
+    public void sendKeysWithoutClear(By locator, String text) {
+        waitForVisibility(locator).sendKeys(text);
+    }
+
+    public void doubleClick(By locator) {
+        WebElement element = waitForVisibility(locator);
+        actions.doubleClick(element).perform();
+    }
+
+    public boolean isSelected(By locator) {
+        try {
+            return waitForVisibility(locator).isSelected();
+        } catch (RuntimeException exception) {
+            return false;
+        }
+    }
+
+    public String getCurrentUrl() {
+        return driver.getCurrentUrl();
+    }
+
+    public void refreshPage() {
+        driver.navigate().refresh();
+    }
+
+    public void waitForTitleContains(String partialTitle) {
+        wait.until(ExpectedConditions.titleContains(partialTitle));
+    }
+
+    public void waitForTextInElement(By locator, String partialText) {
+        wait.until(ExpectedConditions.textToBePresentInElementLocated(locator, partialText));
+    }
+
+    public void waitForElementCount(By locator, int expectedCount) {
+        wait.until(ExpectedConditions.numberOfElementsToBe(locator, expectedCount));
+    }
+
+    public void waitForLoaderToDisappear(By loaderLocator) {
+        try {
+            WebDriverWait shortWait = new WebDriverWait(driver, Duration.ofSeconds(3));
+            shortWait.until(ExpectedConditions.visibilityOfElementLocated(loaderLocator));
+        } catch (RuntimeException ignored) {
+            return;
+        }
+        wait.until(ExpectedConditions.invisibilityOfElementLocated(loaderLocator));
+    }
+
+    public void switchToFrame(By frameLocator) {
+        wait.until(ExpectedConditions.frameToBeAvailableAndSwitchToIt(frameLocator));
+    }
+
+    public void switchToFrame(int frameIndex) {
+        wait.until(ExpectedConditions.frameToBeAvailableAndSwitchToIt(frameIndex));
+    }
+
+    public void switchToDefaultContent() {
+        driver.switchTo().defaultContent();
+    }
+
+    public void dismissAlert() {
+        WebDriverWait alertWait = new WebDriverWait(driver, Duration.ofSeconds(5));
+        Alert alert = alertWait.until(ExpectedConditions.alertIsPresent());
+        alert.dismiss();
+    }
+
+    public String getAlertText() {
+        WebDriverWait alertWait = new WebDriverWait(driver, Duration.ofSeconds(5));
+        Alert alert = alertWait.until(ExpectedConditions.alertIsPresent());
+        return alert.getText();
+    }
+
+    public void uploadFile(By locator, String filePath) {
+        uploadFile(waitForPresence(locator), filePath);
+    }
+
+    public void uploadFile(WebElement element, String filePath) {
+        Path path = TestFileUtils.resolve(filePath);
+        element.sendKeys(path.toString());
+    }
+
+    public void waitForPageLoad() {
+        wait.until(webDriver ->
+                "complete".equals(((JavascriptExecutor) webDriver)
+                        .executeScript("return document.readyState"))
+        );
     }
 
     public WebDriver getDriver() {

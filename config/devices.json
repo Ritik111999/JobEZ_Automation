@@ -1,0 +1,11 @@
+{
+  "devices": [
+    {
+      "name": "Xiaomi Redmi",
+      "platform": "ANDROID",
+      "udid": "c68eec8e",
+      "osVersion": "14",
+      "enabled": true
+    }
+  ]
+}

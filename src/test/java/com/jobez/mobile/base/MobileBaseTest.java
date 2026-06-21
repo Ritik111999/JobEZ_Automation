@@ -1,6 +1,7 @@
 package com.jobez.mobile.base;
 
 import com.jobez.common.enums.PlatformType;
+import com.jobez.mobile.config.DeviceRouter;
 import com.jobez.mobile.config.MobileConfigReader;
 import com.jobez.mobile.driver.MobileDriverFactory;
 import com.jobez.mobile.driver.MobileDriverManager;
@@ -18,14 +19,24 @@ public abstract class MobileBaseTest {
     @Parameters({"mobilePlatform"})
     public void setUpMobile(@Optional String mobilePlatform) {
         PlatformType platform = resolveMobilePlatform(mobilePlatform);
-        mobileDriver = MobileDriverFactory.createDriver(platform);
-        MobileDriverManager.setDriver(mobileDriver);
+        DeviceRouter.acquire(platform);
+        try {
+            mobileDriver = MobileDriverFactory.createDriver(platform);
+            MobileDriverManager.setDriver(mobileDriver);
+        } catch (RuntimeException exception) {
+            DeviceRouter.releaseCurrent();
+            throw exception;
+        }
     }
 
     @AfterMethod(alwaysRun = true)
     public void tearDownMobile() {
-        MobileDriverManager.quitDriver();
-        mobileDriver = null;
+        try {
+            MobileDriverManager.quitDriver();
+        } finally {
+            DeviceRouter.releaseCurrent();
+            mobileDriver = null;
+        }
     }
 
     protected PlatformType currentMobilePlatform() {

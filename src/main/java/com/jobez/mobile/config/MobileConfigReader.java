@@ -80,6 +80,26 @@ public final class MobileConfigReader {
         return get("appium.server.url");
     }
 
+    public static boolean isDeviceRoutingEnabled() {
+        return getBoolean("device.routing.enabled", true);
+    }
+
+    public static boolean isDeviceRoutingPreferConfigUdid() {
+        return getBoolean("device.routing.prefer.config.udid", false);
+    }
+
+    public static int getDeviceAllocationWaitSeconds() {
+        return getInt("device.allocation.wait.seconds", 30);
+    }
+
+    public static int getDeviceLeaseStaleMinutes() {
+        return getInt("device.lease.stale.minutes", 120);
+    }
+
+    public static boolean isDeviceAdbVerifyEnabled() {
+        return getBoolean("device.adb.verify", true);
+    }
+
     public static AndroidCapabilities getAndroidCapabilities() {
         return new AndroidCapabilities(
                 get("android.platform.name"),
@@ -131,6 +151,22 @@ public final class MobileConfigReader {
             boolean autoGrantPermissions,
             boolean ignoreHiddenApiPolicyError
     ) {
+        public AndroidCapabilities withUdid(String resolvedUdid) {
+            return new AndroidCapabilities(
+                    platformName,
+                    automationName,
+                    deviceName,
+                    appPackage,
+                    appActivity,
+                    resolvedUdid,
+                    appPath,
+                    noReset,
+                    fullReset,
+                    autoGrantPermissions,
+                    ignoreHiddenApiPolicyError
+            );
+        }
+
         public Map<String, Object> toCapabilityMap() {
             Map<String, Object> capabilities = new HashMap<>();
             capabilities.put("platformName", platformName);
@@ -164,6 +200,19 @@ public final class MobileConfigReader {
             boolean noReset,
             boolean fullReset
     ) {
+        public IosCapabilities withUdid(String resolvedUdid) {
+            return new IosCapabilities(
+                    platformName,
+                    automationName,
+                    deviceName,
+                    bundleId,
+                    resolvedUdid,
+                    appPath,
+                    noReset,
+                    fullReset
+            );
+        }
+
         public Map<String, Object> toCapabilityMap() {
             Map<String, Object> capabilities = new HashMap<>();
             capabilities.put("platformName", platformName);

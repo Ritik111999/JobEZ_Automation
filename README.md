@@ -20,6 +20,8 @@ JobEz_Automation/
 ├── .github/workflows/test-pipeline.yml
 ├── config/
 │   ├── mobile-config.properties       # Target platform (android/ios) & Appium caps
+│   ├── devices.json                   # Shared device pool for parallel mobile runs
+│   ├── devices.local.json.example     # Copy to devices.local.json (gitignored)
 │   └── web-config.properties          # Admin PWA browser capabilities
 ├── scripts/                           # Appium/env setup (Windows)
 ├── src/main/java/com/jobez/
@@ -29,7 +31,7 @@ JobEz_Automation/
 │   │   └── enums/PlatformType, UserRole, BrowserType
 │   ├── mobile/                        # STRICTLY APPIUM
 │   │   ├── base/MobileBasePage.java
-│   │   ├── config/MobileConfigReader.java
+│   │   ├── config/MobileConfigReader, DeviceConfigLoader, DeviceRouter
 │   │   ├── driver/
 │   │   ├── pages/                     # Dual-locator POMs (@AndroidFindBy + @iOSXCUITFindBy)
 │   │   └── utils/MobileGestures.java
@@ -64,6 +66,21 @@ mvn test -DsuiteXmlFile=testng-e2e.xml
 
 # Compile only
 mvn clean compile test-compile
+```
+
+## Device Pool (Parallel Mobile)
+
+`DeviceRouter` assigns one UDID per TestNG thread from `config/devices.json`. Leases are in-memory only (the JSON file is never written at runtime).
+
+| Override | Effect |
+|----------|--------|
+| `-Dandroid.udid=` / `-Dios.udid=` | Force a specific device (still leased for thread safety) |
+| `device.routing.enabled=false` | Use `android.udid` / `ios.udid` from `mobile-config.properties` |
+| `config/devices.local.json` | Merge/replace devices by UDID (gitignored) |
+
+```powershell
+# Force one device (CI or local debug)
+mvn test -DsuiteXmlFile=testng-mobile.xml -Dandroid.udid=c68eec8e
 ```
 
 ## Prerequisites
